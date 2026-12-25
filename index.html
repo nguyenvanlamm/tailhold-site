@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailhold: a counting puzzle that hangs by its tails</title>
+<meta name="description" content="A counting puzzle for iPhone. Opossums hang tail to tail; one with the number 3 lets go when its row or its chain holds exactly 3, and everyone below falls too. 60 free levels, no ads. Coming soon.">
+<link rel="canonical" href="https://nguyenvanlamm.github.io/tailhold-site/">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="theme-color" content="#123A40">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tailhold">
+<meta property="og:title" content="Tailhold: a counting puzzle that hangs by its tails">
+<meta property="og:description" content="A counting puzzle for iPhone. Opossums hang tail to tail; one with the number 3 lets go when its row or its chain holds exactly 3, and everyone below falls too. 60 free levels, no ads. Coming soon.">
+<meta property="og:url" content="https://nguyenvanlamm.github.io/tailhold-site/">
+<meta property="og:image" content="https://nguyenvanlamm.github.io/tailhold-site/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Tailhold beside two screens of the game: numbered opossums hanging in chains from a branch in front of an orange moon.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nguyenvanlamm.github.io/tailhold-site/assets/og.jpg">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": ["VideoGame", "MobileApplication"], "name": "Tailhold", "description": "A counting puzzle for iPhone. Opossums hang tail to tail; one with the number 3 lets go when its row or its chain holds exactly 3, and everyone below falls too. 60 free levels, no ads. Coming soon.", "url": "https://nguyenvanlamm.github.io/tailhold-site/", "image": "https://nguyenvanlamm.github.io/tailhold-site/assets/og.jpg", "operatingSystem": "iOS", "applicationCategory": "GameApplication", "genre": ["Puzzle"], "gamePlatform": "iPhone", "inLanguage": "en", "author": {"@type": "Person", "name": "Nguyen Van Lam"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The first 60 levels are free and have no ads. Three optional purchases: The Far Boughs ($2.99, once) opens levels 61 to 120; a Helper Basket ($1.99) adds 4 Shakes, 4 Swaps and 4 Three Mores; Generous Branch ($0.99, once) doubles every helper gift you earn from then on."}}, {"@type": "Question", "name": "How does an opossum let go?", "acceptedAnswer": {"@type": "Answer", "text": "Each opossum wears a number from 1 to 6. It lets go when it sits in an unbroken row of exactly that many side by side, or when its whole chain from the branch down holds exactly that many. Everyone holding on below it comes down as well."}}, {"@type": "Question", "name": "What is a Sleeper?", "acceptedAnswer": {"@type": "Answer", "text": "A Sleeper has no number. It never lets go by itself, but it counts in rows and chains, and it lands when someone above it lets go."}}, {"@type": "Question", "name": "Can I lose a level?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: when every tail is full, or when the line of waiting opossums runs out before the goal. Trying again is free and has no timer and no lives."}}, {"@type": "Question", "name": "Does it need an account or the internet?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no account, no ads and no data collection, and the game plays offline. Progress stays on your iPhone."}}, {"@type": "Question", "name": "When is it out?", "acceptedAnswer": {"@type": "Answer", "text": "Tailhold is coming to the App Store for iPhone. This page will link to it on the day it is out."}}]}
+</script>
+<link rel="preload" href="assets/anton_regular.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:Anton;src:url(assets/anton_regular.woff) format("woff");font-display:swap}
+@font-face{font-family:Archivo;font-weight:700;src:url(assets/archivo_700.woff) format("woff");font-display:swap}
+:root{--teal:#123A40;--teal2:#1F5A62;--cap:#8FB7BA;--black:#0A0D0E;--per:#FF6B1A;--bone:#F2E6CC}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--teal);color:var(--bone);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--per)}a:focus-visible,summary:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.5px;line-height:1.05;margin:0}
+.lab{font-family:Archivo,system-ui,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-size:13px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.plank{background:var(--bone);color:var(--black);border:2.5px solid var(--black);border-radius:14px;box-shadow:5px 5px 0 var(--black)}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px}
+header.top a.brand{display:flex;align-items:center;gap:10px;color:var(--bone);text-decoration:none;font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:1px}
+header.top img{border-radius:9px;border:2px solid var(--black)}
+nav a{color:var(--bone);margin-left:18px;font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;padding:12px 0;display:inline-block}
+nav a:hover{color:var(--per)}
+footer{border-top:2px solid var(--teal2);margin-top:72px;padding:26px 0 44px;color:var(--cap);font-size:15px}
+footer a{color:var(--bone)}
+@media(max-width:860px){nav a[href$="#how"]{display:none}}
+@media(max-width:480px){nav a{margin-left:14px}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center;padding:26px 22px 8px}
+.hero h1{font-size:clamp(64px,12vw,148px);text-shadow:5px 5px 0 var(--black);line-height:.95}
+.hero p.lead{font-size:20px;max-width:30em;margin:22px 0 26px}
+.soon{display:inline-block;padding:15px 22px;font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:1px;text-transform:uppercase;background:var(--per);color:var(--black);border:2.5px solid var(--black);border-radius:18px;box-shadow:5px 5px 0 var(--black)}
+.facts{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--cap)}
+.shots{position:relative;display:flex;justify-content:center;gap:18px}
+.shot{flex:1 1 0;min-width:0;width:100%;max-width:290px;height:auto;border-radius:26px;border:3px solid var(--black);box-shadow:7px 7px 0 var(--black);background:var(--teal2)}
+.shots .shot:nth-child(2){margin-top:44px}
+section{padding:64px 0 0}
+section h2{font-size:clamp(36px,6vw,60px);text-shadow:3px 3px 0 var(--black);margin-bottom:22px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;padding:0;margin:0}
+.steps li{padding:20px 20px 22px}
+.steps h3{font-size:26px;margin-bottom:8px}
+.steps p{margin:0;font-size:16px;line-height:1.5}
+.steps b{background:var(--per);padding:0 5px;border-radius:4px}
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;align-items:center}
+.two ul{padding-left:20px;margin:0}.two li{margin:0 0 12px}
+.price{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.price div{padding:18px}
+.price h3{font-size:24px}.price .lab{display:block;margin:6px 0 8px;color:#7a3a0c}
+.price p{margin:0;font-size:15.5px;line-height:1.45}
+details{border-bottom:2px solid var(--teal2);padding:4px 0}
+summary{cursor:pointer;font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:18px;padding:14px 0;list-style-position:outside}
+details p{margin:0 0 16px;max-width:44em}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:1fr}.price{grid-template-columns:1fr 1fr}.two .shot{max-width:260px}}
+@media(max-width:480px){.price{grid-template-columns:1fr}.soon{font-size:19px;padding:13px 16px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="top wrap">
+<a class="brand" href="./"><img src="assets/icon.png" width="40" height="40" alt="">TAILHOLD</a>
+<nav aria-label="Pages"><a href="./#how">How it plays</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</header>
+<main>
+<div class="wrap hero">
+<div>
+<p class="lab" style="color:var(--per);margin:0 0 10px">A counting puzzle for iPhone</p>
+<h1>Tail<br>hold</h1>
+<p class="lead">Opossums hang tail to tail from a persimmon branch. One with the number 3 lets go when its row or its chain holds exactly 3, and everyone holding on below comes down with it.</p>
+<span class="soon">Coming soon to the App Store</span>
+<ul class="facts lab"><li>60 free levels</li><li>No ads</li><li>No account</li><li>Plays offline</li></ul>
+</div>
+<div class="shots">
+<img class="shot" src="assets/chain.webp" srcset="assets/chain.webp 1x, assets/chain@2x.webp 2x" width="390" height="844" alt="A level of Tailhold: a chain of four opossums numbered 2, 4, a Sleeper and 2 hangs from the branch beside three Sleepers; the plank reads landed 11 of 26." decoding="async">
+<img class="shot" src="assets/row.webp" srcset="assets/row.webp 1x, assets/row@2x.webp 2x" width="390" height="844" alt="A level of Tailhold: a row of five hangs under the branch, two wearing a 6 and one a 2; the plank reads landed 17 of 26 and 4 of 4 in one drop." decoding="async">
+</div>
+</div>
+
+<section id="how"><div class="wrap">
+<h2>How it plays</h2>
+<ol class="steps">
+<li class="plank"><h3>1 · Tap a tail</h3><p>The next opossum in line grabs the end of the tail you tap. There are six tails, and a chain only grows downward, to seven at most.</p></li>
+<li class="plank"><h3>2 · Count to let go</h3><p>A <b>3</b> lets go in an unbroken row of exactly 3 side by side, or when its chain from the branch down holds exactly 3. Each scarf pattern is one number.</p></li>
+<li class="plank"><h3>3 · The chain breaks</h3><p>Everyone holding on below falls too, and every landing counts toward the level. What is left is counted again, so one tap can set off the next.</p></li>
+</ol>
+</div></section>
+
+<section><div class="wrap two">
+<div class="shots"><img class="shot" src="assets/howto.webp" srcset="assets/howto.webp 1x, assets/howto@2x.webp 2x" width="390" height="844" alt="The How to play screen: four cards explain tapping a tail, counting to let go, the chain breaking, and Sleepers." loading="lazy" decoding="async"></div>
+<div>
+<h2>Levels, not an endless pile</h2>
+<ul>
+<li><strong>120 levels in six groves.</strong> Each asks for a number of landings from a limited line of opossums; some also ask for a number in one drop.</li>
+<li><strong>Up to three stars a level,</strong> for the opossums still waiting in line when you win.</li>
+<li><strong>Sleepers</strong> have no number. They never let go by themselves, but they count in rows and chains.</li>
+<li><strong>Three helpers:</strong> Shake drops any opossum with everyone below it, Swap changes the order of the next two, Three More adds three to the line. You earn them by playing: one on the first clear of every fifth level.</li>
+<li><strong>No lives and no timers.</strong> A level takes two to four minutes, and trying again is free.</li>
+</ul>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>What it costs</h2>
+<div class="price">
+<div class="plank"><h3>Levels 1 to 60</h3><span class="lab">Free</span><p>Three groves, every helper gift, no ads.</p></div>
+<div class="plank"><h3>The Far Boughs</h3><span class="lab">$2.99 · once</span><p>Opens groves 4 to 6: levels 61 to 120.</p></div>
+<div class="plank"><h3>Helper Basket</h3><span class="lab">$1.99</span><p>4 Shakes, 4 Swaps and 4 Three Mores.</p></div>
+<div class="plank"><h3>Generous Branch</h3><span class="lab">$0.99 · once</span><p>Every helper gift you earn arrives as two.</p></div>
+</div>
+<p style="color:var(--cap);margin-top:20px">Prices in US dollars; the App Store shows yours. Purchases are optional and can be restored in Settings.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Questions</h2>
+<details><summary>What does it cost?</summary><p>The first 60 levels are free and have no ads. Three optional purchases: The Far Boughs ($2.99, once) opens levels 61 to 120; a Helper Basket ($1.99) adds 4 Shakes, 4 Swaps and 4 Three Mores; Generous Branch ($0.99, once) doubles every helper gift you earn from then on.</p></details>
+<details><summary>How does an opossum let go?</summary><p>Each opossum wears a number from 1 to 6. It lets go when it sits in an unbroken row of exactly that many side by side, or when its whole chain from the branch down holds exactly that many. Everyone holding on below it comes down as well.</p></details>
+<details><summary>What is a Sleeper?</summary><p>A Sleeper has no number. It never lets go by itself, but it counts in rows and chains, and it lands when someone above it lets go.</p></details>
+<details><summary>Can I lose a level?</summary><p>Yes: when every tail is full, or when the line of waiting opossums runs out before the goal. Trying again is free and has no timer and no lives.</p></details>
+<details><summary>Does it need an account or the internet?</summary><p>No. There is no account, no ads and no data collection, and the game plays offline. Progress stays on your iPhone.</p></details>
+<details><summary>When is it out?</summary><p>Tailhold is coming to the App Store for iPhone. This page will link to it on the day it is out.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p>Tailhold is a game by Nguyen Van Lam. <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></p>
+<p>Fonts: Anton and Archivo, SIL Open Font License 1.1 (<a href="assets/anton_ofl.txt">Anton</a>, <a href="assets/archivo_ofl.txt">Archivo</a>). Pictures are screens of the game.</p>
+</div></footer>
+</body>
+</html>
