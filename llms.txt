@@ -2,10 +2,11 @@
 
 > A counting puzzle for iPhone, coming soon to the App Store. Opossums hang tail to tail from a persimmon branch; one with the number n lets go when its row or its chain holds exactly n, and everyone holding on below comes down with it.
 
+- Status: not released yet. There is no App Store page to link to; the home page will link to it on the day the game is out
 - 120 levels in six groves; each asks for a number of landings from a limited line of opossums, some also for a number in one drop
 - Sleepers have no number: they never let go by themselves but count in rows and chains
 - Three helpers (Shake, Swap, Three More), earned by playing
-- Levels 1 to 60 are free. Optional: The Far Boughs ($2.99, once), levels 61 to 120; Helper Basket ($1.99), 4 of each helper; Generous Branch ($0.99, once), every earned helper gift doubled
+- Levels 1 to 60 are free. Optional: The Far Boughs ($2.99, once), levels 61 to 120 (level 61 can be played at once after the purchase, the rest open in order); Helper Basket ($1.99), 4 of each helper; Generous Branch ($0.99, once), every earned helper gift doubled
 - No ads, no account, no data collected; plays offline
 
 ## Pages
@@ -13,3 +14,10 @@
 - [Home](https://nguyenvanlamm.github.io/tailhold-site/): what the game is and how it plays
 - [Support](https://nguyenvanlamm.github.io/tailhold-site/support.html): contact, rules, helpers, purchases
 - [Privacy](https://nguyenvanlamm.github.io/tailhold-site/privacy.html): what stays on the device
+
+## On the home page
+
+- [How it plays](https://nguyenvanlamm.github.io/tailhold-site/#how): the rule in three steps
+- [Levels](https://nguyenvanlamm.github.io/tailhold-site/#levels): groves, stars, Sleepers, helpers
+- [What it costs](https://nguyenvanlamm.github.io/tailhold-site/#cost): the free levels and the three optional purchases
+- [Questions](https://nguyenvanlamm.github.io/tailhold-site/#questions): six short answers

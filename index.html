@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tailhold: a counting puzzle that hangs by its tails</title>
-<meta name="description" content="A counting puzzle for iPhone. Opossums hang tail to tail; one with the number 3 lets go when its row or its chain holds exactly 3, and everyone below falls too. 60 free levels, no ads. Coming soon.">
+<meta name="description" content="A counting puzzle for iPhone, coming soon. Opossums hang tail to tail; a 3 lets go when its row or chain holds exactly 3. 60 free levels, no ads, no account.">
 <link rel="canonical" href="https://nguyenvanlamm.github.io/tailhold-site/">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tailhold">
 <meta property="og:title" content="Tailhold: a counting puzzle that hangs by its tails">
-<meta property="og:description" content="A counting puzzle for iPhone. Opossums hang tail to tail; one with the number 3 lets go when its row or its chain holds exactly 3, and everyone below falls too. 60 free levels, no ads. Coming soon.">
+<meta property="og:description" content="A counting puzzle for iPhone, coming soon. Opossums hang tail to tail; a 3 lets go when its row or chain holds exactly 3. 60 free levels, no ads, no account.">
 <meta property="og:url" content="https://nguyenvanlamm.github.io/tailhold-site/">
 <meta property="og:image" content="https://nguyenvanlamm.github.io/tailhold-site/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://nguyenvanlamm.github.io/tailhold-site/assets/og.jpg">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": ["VideoGame", "MobileApplication"], "name": "Tailhold", "description": "A counting puzzle for iPhone. Opossums hang tail to tail; one with the number 3 lets go when its row or its chain holds exactly 3, and everyone below falls too. 60 free levels, no ads. Coming soon.", "url": "https://nguyenvanlamm.github.io/tailhold-site/", "image": "https://nguyenvanlamm.github.io/tailhold-site/assets/og.jpg", "operatingSystem": "iOS", "applicationCategory": "GameApplication", "genre": ["Puzzle"], "gamePlatform": "iPhone", "inLanguage": "en", "author": {"@type": "Person", "name": "Nguyen Van Lam"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/PreOrder"}}
+{"@context": "https://schema.org", "@type": ["VideoGame", "MobileApplication"], "name": "Tailhold", "description": "A counting puzzle for iPhone. Opossums hang tail to tail; one with the number 3 lets go when its row or its chain holds exactly 3, and everyone below falls too. 60 free levels, no ads. Coming soon.", "url": "https://nguyenvanlamm.github.io/tailhold-site/", "image": "https://nguyenvanlamm.github.io/tailhold-site/assets/og.jpg", "operatingSystem": "iOS", "applicationCategory": "GameApplication", "genre": ["Puzzle"], "gamePlatform": "iPhone", "inLanguage": "en", "author": {"@type": "Person", "name": "Nguyen Van Lam"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The first 60 levels are free and have no ads. Three optional purchases: The Far Boughs ($2.99, once) opens levels 61 to 120; a Helper Basket ($1.99) adds 4 Shakes, 4 Swaps and 4 Three Mores; Generous Branch ($0.99, once) doubles every helper gift you earn from then on."}}, {"@type": "Question", "name": "How does an opossum let go?", "acceptedAnswer": {"@type": "Answer", "text": "Each opossum wears a number from 1 to 6. It lets go when it sits in an unbroken row of exactly that many side by side, or when its whole chain from the branch down holds exactly that many. Everyone holding on below it comes down as well."}}, {"@type": "Question", "name": "What is a Sleeper?", "acceptedAnswer": {"@type": "Answer", "text": "A Sleeper has no number. It never lets go by itself, but it counts in rows and chains, and it lands when someone above it lets go."}}, {"@type": "Question", "name": "Can I lose a level?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: when every tail is full, or when the line of waiting opossums runs out before the goal. Trying again is free and has no timer and no lives."}}, {"@type": "Question", "name": "Does it need an account or the internet?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no account, no ads and no data collection, and the game plays offline. Progress stays on your iPhone."}}, {"@type": "Question", "name": "When is it out?", "acceptedAnswer": {"@type": "Answer", "text": "Tailhold is coming to the App Store for iPhone. This page will link to it on the day it is out."}}]}
@@ -30,30 +30,35 @@
 <style>
 @font-face{font-family:Anton;src:url(assets/anton_regular.woff) format("woff");font-display:swap}
 @font-face{font-family:Archivo;font-weight:700;src:url(assets/archivo_700.woff) format("woff");font-display:swap}
-:root{--teal:#123A40;--teal2:#1F5A62;--cap:#8FB7BA;--black:#0A0D0E;--per:#FF6B1A;--bone:#F2E6CC}
+/* --ink: persimmon lifted for small text on teal (4.7:1 instead of 4.3:1); every fill stays --per */
+:root{--teal:#123A40;--teal2:#1F5A62;--cap:#8FB7BA;--black:#0A0D0E;--per:#FF6B1A;--ink:#FF7A2B;--bone:#F2E6CC}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--teal);color:var(--bone);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--per)}a:focus-visible,summary:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
-h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.5px;line-height:1.05;margin:0}
+a{color:var(--ink)}a:focus-visible,summary:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.5px;line-height:1.05;margin:0;text-wrap:balance}
+p,li{text-wrap:pretty}
 .lab{font-family:Archivo,system-ui,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-size:13px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
 .plank{background:var(--bone);color:var(--black);border:2.5px solid var(--black);border-radius:14px;box-shadow:5px 5px 0 var(--black)}
-header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px}
-header.top a.brand{display:flex;align-items:center;gap:10px;color:var(--bone);text-decoration:none;font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:1px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 22px}
+header.top a.brand{display:flex;align-items:center;gap:10px;color:var(--bone);text-decoration:none;font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:1px;min-height:48px}
 header.top img{border-radius:9px;border:2px solid var(--black)}
-nav a{color:var(--bone);margin-left:18px;font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;padding:12px 0;display:inline-block}
-nav a:hover{color:var(--per)}
+nav a{color:var(--bone);margin-left:18px;font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;padding:14px 0;display:inline-block}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--per);text-decoration-thickness:3px;text-underline-offset:7px}
 footer{border-top:2px solid var(--teal2);margin-top:72px;padding:26px 0 44px;color:var(--cap);font-size:15px}
-footer a{color:var(--bone)}
-@media(max-width:860px){nav a[href$="#how"]{display:none}}
+footer a{color:var(--bone);padding:12px 2px;margin:0 -2px}
+.flinks{margin:0}.flinks a{display:inline-block;padding:12px 0;margin:0 22px 0 0}
+@media(max-width:860px){nav a[href*="#"]{display:none}}
 @media(max-width:480px){nav a{margin-left:14px}}
 
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center;padding:26px 22px 8px}
 .hero h1{font-size:clamp(64px,12vw,148px);text-shadow:5px 5px 0 var(--black);line-height:.95}
+.hero h1 span{display:block}
 .hero p.lead{font-size:20px;max-width:30em;margin:22px 0 26px}
 .soon{display:inline-block;padding:15px 22px;font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:1px;text-transform:uppercase;background:var(--per);color:var(--black);border:2.5px solid var(--black);border-radius:18px;box-shadow:5px 5px 0 var(--black)}
-.facts{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--cap)}
+.facts{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--bone);font-size:14px}
 .shots{position:relative;display:flex;justify-content:center;gap:18px}
 .shot{flex:1 1 0;min-width:0;width:100%;max-width:290px;height:auto;border-radius:26px;border:3px solid var(--black);box-shadow:7px 7px 0 var(--black);background:var(--teal2)}
 .shots .shot:nth-child(2){margin-top:44px}
@@ -81,20 +86,20 @@ details p{margin:0 0 16px;max-width:44em}
 <body>
 <header class="top wrap">
 <a class="brand" href="./"><img src="assets/icon.png" width="40" height="40" alt="">TAILHOLD</a>
-<nav aria-label="Pages"><a href="./#how">How it plays</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+<nav aria-label="Pages"><a href="./#how">How it plays</a><a href="./#cost">What it costs</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
 </header>
 <main>
 <div class="wrap hero">
 <div>
-<p class="lab" style="color:var(--per);margin:0 0 10px">A counting puzzle for iPhone</p>
-<h1>Tail<br>hold</h1>
+<p class="lab" style="color:var(--ink);margin:0 0 10px">A counting puzzle for iPhone</p>
+<h1 aria-label="Tailhold"><span>Tail</span><span>hold</span></h1>
 <p class="lead">Opossums hang tail to tail from a persimmon branch. One with the number 3 lets go when its row or its chain holds exactly 3, and everyone holding on below comes down with it.</p>
 <span class="soon">Coming soon to the App Store</span>
 <ul class="facts lab"><li>60 free levels</li><li>No ads</li><li>No account</li><li>Plays offline</li></ul>
 </div>
 <div class="shots">
-<img class="shot" src="assets/chain.webp" srcset="assets/chain.webp 1x, assets/chain@2x.webp 2x" width="390" height="844" alt="A level of Tailhold: a chain of four opossums numbered 2, 4, a Sleeper and 2 hangs from the branch beside three Sleepers; the plank reads landed 11 of 26." decoding="async">
-<img class="shot" src="assets/row.webp" srcset="assets/row.webp 1x, assets/row@2x.webp 2x" width="390" height="844" alt="A level of Tailhold: a row of five hangs under the branch, two wearing a 6 and one a 2; the plank reads landed 17 of 26 and 4 of 4 in one drop." decoding="async">
+<img class="shot" src="assets/chain.webp" srcset="assets/chain.webp 390w, assets/chain@2x.webp 780w" sizes="(max-width:641px) calc(50vw - 31px), (max-width:860px) 290px, 219px" width="390" height="844" fetchpriority="high" alt="Level 47 of Tailhold: a chain of a 4, a Sleeper and a 2 hangs from the branch beside three single Sleepers; the plank reads landed 11 of 26." decoding="async">
+<img class="shot" src="assets/row.webp" srcset="assets/row.webp 390w, assets/row@2x.webp 780w" sizes="(max-width:641px) calc(50vw - 31px), (max-width:860px) 290px, 219px" width="390" height="844" alt="Level 52 of Tailhold: a 6, a 6, a 2 and a Sleeper hang side by side under the branch; the plank reads landed 17 of 26, in one drop 4 of 4." decoding="async">
 </div>
 </div>
 
@@ -107,8 +112,8 @@ details p{margin:0 0 16px;max-width:44em}
 </ol>
 </div></section>
 
-<section><div class="wrap two">
-<div class="shots"><img class="shot" src="assets/howto.webp" srcset="assets/howto.webp 1x, assets/howto@2x.webp 2x" width="390" height="844" alt="The How to play screen: four cards explain tapping a tail, counting to let go, the chain breaking, and Sleepers." loading="lazy" decoding="async"></div>
+<section id="levels"><div class="wrap two">
+<div class="shots"><img class="shot" src="assets/howto.webp" srcset="assets/howto.webp 390w, assets/howto@2x.webp 780w" sizes="(max-width:860px) 260px, 290px" width="390" height="844" alt="The How to play screen: four cards explain tapping a tail, counting to let go, the chain breaking, and Sleepers." loading="lazy" decoding="async"></div>
 <div>
 <h2>Levels, not an endless pile</h2>
 <ul>
@@ -121,7 +126,7 @@ details p{margin:0 0 16px;max-width:44em}
 </div>
 </div></section>
 
-<section><div class="wrap">
+<section id="cost"><div class="wrap">
 <h2>What it costs</h2>
 <div class="price">
 <div class="plank"><h3>Levels 1 to 60</h3><span class="lab">Free</span><p>Three groves, every helper gift, no ads.</p></div>
@@ -129,10 +134,10 @@ details p{margin:0 0 16px;max-width:44em}
 <div class="plank"><h3>Helper Basket</h3><span class="lab">$1.99</span><p>4 Shakes, 4 Swaps and 4 Three Mores.</p></div>
 <div class="plank"><h3>Generous Branch</h3><span class="lab">$0.99 · once</span><p>Every helper gift you earn arrives as two.</p></div>
 </div>
-<p style="color:var(--cap);margin-top:20px">Prices in US dollars; the App Store shows yours. Purchases are optional and can be restored in Settings.</p>
+<p style="color:var(--cap);margin-top:20px;max-width:44em">Prices in US dollars; the App Store shows yours. Purchases are optional and can be restored in Settings.</p>
 </div></section>
 
-<section><div class="wrap">
+<section id="questions"><div class="wrap">
 <h2>Questions</h2>
 <details><summary>What does it cost?</summary><p>The first 60 levels are free and have no ads. Three optional purchases: The Far Boughs ($2.99, once) opens levels 61 to 120; a Helper Basket ($1.99) adds 4 Shakes, 4 Swaps and 4 Three Mores; Generous Branch ($0.99, once) doubles every helper gift you earn from then on.</p></details>
 <details><summary>How does an opossum let go?</summary><p>Each opossum wears a number from 1 to 6. It lets go when it sits in an unbroken row of exactly that many side by side, or when its whole chain from the branch down holds exactly that many. Everyone holding on below it comes down as well.</p></details>
@@ -143,7 +148,8 @@ details p{margin:0 0 16px;max-width:44em}
 </div></section>
 </main>
 <footer><div class="wrap">
-<p>Tailhold is a game by Nguyen Van Lam. <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></p>
+<p>Tailhold is a game by Nguyen Van Lam.</p>
+<p class="flinks"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></p>
 <p>Fonts: Anton and Archivo, SIL Open Font License 1.1 (<a href="assets/anton_ofl.txt">Anton</a>, <a href="assets/archivo_ofl.txt">Archivo</a>). Pictures are screens of the game.</p>
 </div></footer>
 </body>

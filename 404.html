@@ -5,55 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · Tailhold</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="This page is not here. Go back to Tailhold.">
-<link rel="canonical" href="https://nguyenvanlamm.github.io/tailhold-site/404.html">
-<link rel="icon" href="assets/icon.png">
-<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="description" content="This page does not exist. Go back to Tailhold, a counting puzzle for iPhone.">
+<link rel="icon" href="/tailhold-site/assets/icon.png">
+<link rel="apple-touch-icon" href="/tailhold-site/assets/icon.png">
 <meta name="theme-color" content="#123A40">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tailhold">
 <meta property="og:title" content="Page not found · Tailhold">
-<meta property="og:description" content="This page is not here. Go back to Tailhold.">
-<meta property="og:url" content="https://nguyenvanlamm.github.io/tailhold-site/404.html">
+<meta property="og:description" content="This page does not exist. Go back to Tailhold, a counting puzzle for iPhone.">
 <meta property="og:image" content="https://nguyenvanlamm.github.io/tailhold-site/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The name Tailhold beside two screens of the game: numbered opossums hanging in chains from a branch in front of an orange moon.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://nguyenvanlamm.github.io/tailhold-site/assets/og.jpg">
-<link rel="preload" href="assets/anton_regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/tailhold-site/assets/anton_regular.woff" as="font" type="font/woff" crossorigin>
 <style>
-@font-face{font-family:Anton;src:url(assets/anton_regular.woff) format("woff");font-display:swap}
-@font-face{font-family:Archivo;font-weight:700;src:url(assets/archivo_700.woff) format("woff");font-display:swap}
-:root{--teal:#123A40;--teal2:#1F5A62;--cap:#8FB7BA;--black:#0A0D0E;--per:#FF6B1A;--bone:#F2E6CC}
+@font-face{font-family:Anton;src:url(/tailhold-site/assets/anton_regular.woff) format("woff");font-display:swap}
+@font-face{font-family:Archivo;font-weight:700;src:url(/tailhold-site/assets/archivo_700.woff) format("woff");font-display:swap}
+/* --ink: persimmon lifted for small text on teal (4.7:1 instead of 4.3:1); every fill stays --per */
+:root{--teal:#123A40;--teal2:#1F5A62;--cap:#8FB7BA;--black:#0A0D0E;--per:#FF6B1A;--ink:#FF7A2B;--bone:#F2E6CC}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--teal);color:var(--bone);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--per)}a:focus-visible,summary:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
-h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.5px;line-height:1.05;margin:0}
+a{color:var(--ink)}a:focus-visible,summary:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.5px;line-height:1.05;margin:0;text-wrap:balance}
+p,li{text-wrap:pretty}
 .lab{font-family:Archivo,system-ui,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-size:13px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
 .plank{background:var(--bone);color:var(--black);border:2.5px solid var(--black);border-radius:14px;box-shadow:5px 5px 0 var(--black)}
-header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px}
-header.top a.brand{display:flex;align-items:center;gap:10px;color:var(--bone);text-decoration:none;font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:1px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 22px}
+header.top a.brand{display:flex;align-items:center;gap:10px;color:var(--bone);text-decoration:none;font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:1px;min-height:48px}
 header.top img{border-radius:9px;border:2px solid var(--black)}
-nav a{color:var(--bone);margin-left:18px;font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;padding:12px 0;display:inline-block}
-nav a:hover{color:var(--per)}
+nav a{color:var(--bone);margin-left:18px;font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;padding:14px 0;display:inline-block}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--per);text-decoration-thickness:3px;text-underline-offset:7px}
 footer{border-top:2px solid var(--teal2);margin-top:72px;padding:26px 0 44px;color:var(--cap);font-size:15px}
-footer a{color:var(--bone)}
-@media(max-width:860px){nav a[href$="#how"]{display:none}}
+footer a{color:var(--bone);padding:12px 2px;margin:0 -2px}
+.flinks{margin:0}.flinks a{display:inline-block;padding:12px 0;margin:0 22px 0 0}
+@media(max-width:860px){nav a[href*="#"]{display:none}}
 @media(max-width:480px){nav a{margin-left:14px}}
 
 main.doc{max-width:680px;margin:0 auto;padding:20px 22px 0}
 main.doc h1{font-size:clamp(40px,8vw,64px);text-shadow:3px 3px 0 var(--black);margin-bottom:6px}
 main.doc h2{font-size:28px;margin:34px 0 8px}
 .muted{color:var(--cap)}
+main.doc a{padding:11px 0}
+main.doc ul{padding-left:22px}main.doc li{margin:0 0 6px}
 </style>
 </head>
 <body>
 <header class="top wrap">
 <a class="brand" href="/tailhold-site/"><img src="/tailhold-site/assets/icon.png" width="40" height="40" alt="">TAILHOLD</a>
-<nav aria-label="Pages"><a href="/tailhold-site/#how">How it plays</a><a href="/tailhold-site/support.html">Support</a><a href="/tailhold-site/privacy.html">Privacy</a></nav>
+<nav aria-label="Pages"><a href="/tailhold-site/#how">How it plays</a><a href="/tailhold-site/#cost">What it costs</a><a href="/tailhold-site/support.html">Support</a><a href="/tailhold-site/privacy.html">Privacy</a></nav>
 </header>
 <main class="doc">
 <h1>Nobody hangs here</h1>
